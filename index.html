@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sticker Hunt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful backstage energy, but clear enough to use one-handed at a busy party.
+   IDEA: a backstage pass on a lanyard; each riddle is a stamp you earn on it.
+   PICTURE: the pass itself, with its punched hole, stamp row and live clock.
+   COLOUR/TYPE: hot red field, ink black, white pass, electric blue accent; Archivo Black + Inter.
+   LAYOUT: one column, pass at the top, controls under it; host desk below on #host. */
+:root{color-scheme:light dark;--bg:light-dark(#e63329,#3a0d0b);--pass:light-dark(#ffffff,#1b1517);--ink:light-dark(#161214,#f6f1ee);--mute:light-dark(#5d5458,#b9adb1);--blue:light-dark(#2b4bff,#8fa2ff);--line:light-dark(#e7e1e3,#3a2f33);--ok:light-dark(#0f7a3d,#5fd28f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,.big{font-family:"Archivo Black",Impact,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:12px;border:0;padding:0 18px;font-weight:700;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.btn{background:var(--ink);color:var(--pass)}.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:clamp(18px,4vw,40px) 16px 48px}
+.top{color:#fff;display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px}
+.top b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;letter-spacing:.01em}
+.top a{color:#fff;font-size:14px}
+.pass{background:var(--pass);border-radius:22px;padding:30px 22px 24px;position:relative;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.pass::before{content:"";position:absolute;top:12px;left:50%;width:64px;height:10px;margin-left:-32px;border-radius:6px;background:var(--bg)}
+.eyebrow{color:var(--mute);font-size:14px;font-weight:600}
+.pass h1{font-size:clamp(34px,9vw,50px);margin:6px 0 10px}
+.pass h2{font-size:26px;margin:4px 0 10px}
+.stamps{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.stamp{width:34px;height:34px;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--mute)}
+.stamp.on{border:0;background:var(--bg);color:#fff;transform:rotate(-8deg)}
+.stamp.now{border-color:var(--blue);color:var(--blue)}
+.clock{font-family:"Archivo Black",sans-serif;font-size:clamp(40px,12vw,64px);line-height:1;font-variant-numeric:tabular-nums}
+.riddle{font-size:19px;line-height:1.5;margin:14px 0 18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.row>*{flex:1 1 140px}
+.msg{min-height:24px;font-size:15px;font-weight:600;margin-top:10px}
+.bad{color:var(--bg)}.good{color:var(--ok)}
+.hint{background:light-dark(#eef1ff,#20243f);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:15px}
+.prizes{display:grid;gap:8px;margin-top:16px}
+.prize{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.prize i{font-style:normal;font-family:"Archivo Black",sans-serif;width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--pass)}
+.badge{font-family:"Archivo Black",sans-serif;font-size:30px;letter-spacing:.08em;color:var(--blue)}
+.small{font-size:13px;color:var(--mute)}
+</style>
+<div class="wrap">
+  <div class="top"><b>Sky Beach · Sticker Hunt</b></div>
+  <section class="pass" id="app" aria-live="polite"><div class="eyebrow">Loading…</div></section>
+</div>
+
+<style>
+.host{max-width:880px;margin:0 auto;padding:0 16px 60px;display:none}
+.card{background:var(--pass);border-radius:18px;padding:22px;margin-top:16px}
+.card h2{font-size:24px;margin-bottom:6px}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px;margin-top:12px}
+.pick{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer}
+.pick input{width:22px;min-height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+.pick b{display:block}.picks .w{display:none}.picks.show .w{display:inline}.pick span{font-size:13px;color:var(--mute)}
+.linkbox{font-family:ui-monospace,monospace;font-size:15px;background:light-dark(#f3f0f1,#120e10);border-radius:10px;padding:12px;overflow-wrap:anywhere;margin-top:10px}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;white-space:nowrap;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:700}
+.t-ok{background:var(--ok);color:#fff}.t-no{background:var(--bg);color:#fff}
+.guide{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.guide span{border:2px solid var(--line);border-radius:99px;padding:4px 12px;font-size:14px}
+</style>
+<div class="host" id="host">
+  <div class="card">
+    <h2>1. Choose the stickers for tonight</h2>
+    <p class="small">Tick only the riddles whose hiding place exists at your venue. A rough guide to how many to use:</p>
+    <div class="guide"><span>Up to 20 guests: 5</span><span>20–40: 7</span><span>40–70: 9</span><span>70+: 12</span></div>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="showW">Show sticker words</button></div>
+    <div class="picks" id="picks"></div>
+    <p style="margin:16px 0 0"><b id="pickCount"></b> Add this to the end of this page's link when you share it with guests:</p>
+    <div class="linkbox" id="hashOut"></div>
+    <div class="row"><button class="btn" id="copyHash">Copy</button><button class="ghost" id="tryIt">Test it as a guest</button></div>
+    <p class="msg" id="copyMsg"></p>
+  </div>
+  <div class="card">
+    <h2>2. Check finishers at the desk</h2>
+    <p class="small">When a guest finishes, they show you a screen with their name, time and a 4-letter code. Enter all three; the code proves the time wasn't typed in by hand.</p>
+    <div class="row"><input id="fName" placeholder="Name on their screen"><input id="fTime" placeholder="Time, e.g. 12:40" inputmode="numeric"><input id="fCode" placeholder="Code" maxlength="4" autocapitalize="characters"></div>
+    <div class="row"><button class="btn" id="addF">Add finisher</button></div>
+    <p class="msg" id="fMsg"></p>
+    <table><thead><tr><th>Place</th><th>Name</th><th style="text-align:right">Time</th><th>Code</th><th></th></tr></thead><tbody id="board"></tbody></table>
+    <p class="small" id="store"></p>
+  </div>
+</div>
+
+<script>
+{
+const R=[
+ {id:1,place:"Edge of the sand",theme:"Beach",text:"You usually find me next to the sea, soft and warm under your feet. Tonight I am up on the roof instead. Look along my edge, not in me.",code:"SHELL"},
+ {id:2,place:"Sun lounger",theme:"Beach",text:"I have a back and four legs, but I cannot walk. People lie on me by the pool to soak up the sun.",code:"WAVE"},
+ {id:3,place:"Beach umbrella",theme:"Beach",text:"I open up when the sun is strong and close when it is gone. Stand under me to stay in the shade.",code:"PALM"},
+ {id:4,place:"Bar counter",theme:"Party",text:"Drinks are made on one side of me, and friends wait for them on the other. Check my top and my edges.",code:"CORAL"},
+ {id:5,place:"BBQ grill",theme:"Party",text:"I get very hot, I have a lid, and the whole terrace smells great when I am cooking. Look on the table next to me, not on me.",code:"SUNSET"},
+ {id:6,place:"Jet pool",theme:"Pool",text:"I am smaller and warmer than the big pool, and my bubbles massage your back. Look beside me, not in the water.",code:"TIDE"},
+ {id:7,place:"Changing room door",theme:"Pool",text:"You walk in wearing dry clothes and walk out ready to swim. The sticker is on my door.",code:"BREEZE"},
+ {id:8,place:"Event room door",theme:"Party",text:"Everyone came through me to get to this party, and I open and close all night. Look on me or right beside me.",code:"ISLAND"},
+ {id:9,place:"Sun garden plants",theme:"Beach",text:"I am green, I need sunlight and water, and I am the only thing here that keeps growing. Look among my leaves.",code:"MANGO"},
+ {id:10,place:"Speaker",theme:"Party",text:"You have heard me all night, but I never sing a note myself. Follow the music to where it comes from.",code:"SPLASH"},
+ {id:11,place:"Food table",theme:"Party",text:"Everyone keeps coming back to me tonight, and my plates are always the first things to be empty.",code:"ANCHOR"},
+ {id:12,place:"Glass railing / view",theme:"Beach",text:"I am made of glass and I keep you safe at the edge. Lean on me and you can see the whole city below.",code:"LAGOON"}
+];
+const PEN=60, $=s=>document.querySelector(s), esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
+const badgeFor=(name,sec)=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ";let h=hash(name.trim().toLowerCase()+"|"+sec+"|af-hunt"),o="";for(let i=0;i<4;i++){o+=A[h%24];h=Math.floor(h/24)}return o};
+const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
+const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]<=1};
+const norm=s=>s.toUpperCase().replace(/[^A-Z]/g,"");
+const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+function setFromHash(){const h=location.hash.slice(1);
+ if(h==="host"){showHost();return}
+ $("#host").style.display="none";$(".wrap").style.display="";
+ let ids=[1,2,3,4,5,6,7,8];
+ if(/^play(-\d+)+$/.test(h)){const x=h.split("-").slice(1).map(Number).filter(n=>R.some(r=>r.id===n));if(x.length>=2)ids=[...new Set(x)]}
+ game(ids)}
+
+/* ---------- guest game ---------- */
+let tick=null;
+function game(ids){
+ const key="afhunt:"+ids.join("-");let st=ls.get(key);
+ const app=$("#app");clearInterval(tick);
+ const save=()=>ls.set(key,st);
+ if(!st||!st.name){
+  app.innerHTML=`<div class="eyebrow">Party pass · ${ids.length} stickers hidden</div>
+  <h1>Find every sticker. Beat the clock.</h1>
+  <p>Each riddle points to a hiding place around the sky beach and the event room. Find the sticker there and type in the word printed on it to unlock the next riddle. The fastest time tops the list.</p>
+  <label for="nm" style="display:block;margin-top:18px;font-weight:600">Your name</label>
+  <input id="nm" autocomplete="given-name" maxlength="30" placeholder="So the host can call you up">
+  <div class="row"><button class="btn" id="go">Start the clock</button></div>
+  <p class="msg bad" id="m"></p>
+  <p class="small">Leave the stickers where they are so everyone gets a turn. A hint shows the hiding place but adds ${PEN} seconds.</p>`;
+  $("#go").onclick=()=>{const n=$("#nm").value.trim();if(!n){$("#m").textContent="Add your name first.";return}
+   const off=hash(n.toLowerCase())%ids.length;st={name:n,order:ids.slice(off).concat(ids.slice(0,off)),i:0,start:Date.now(),pen:0,hint:false};save();game(ids)};
+  return}
+ if(st.i>=st.order.length){
+  const sec=st.sec;app.innerHTML=`<div class="eyebrow">Pass complete · ${esc(st.name)}</div>
+  <h1>All ${st.order.length} found!</h1><div class="clock">${fmt(sec)}</div>
+  <p class="small">Including ${st.pen} s of hint time.</p>
+  <p style="margin-top:18px">Show this screen to the host right now. Your check code:</p>
+  <div class="badge">${badgeFor(st.name,sec)}</div>
+  <div class="stamps">${st.order.map(()=>`<div class="stamp on">✓</div>`).join("")}</div>
+  <div class="row"><button class="ghost" id="again">Play again (new pass)</button></div>`;
+  $("#again").onclick=()=>{ls.set(key,null);game(ids)};return}
+ const r=R.find(x=>x.id===st.order[st.i]);
+ app.innerHTML=`<div class="eyebrow">${esc(st.name)} · riddle ${st.i+1} of ${st.order.length} · ${r.theme}</div>
+ <div class="clock" id="clk">0:00</div>
+ <div class="stamps">${st.order.map((_,k)=>`<div class="stamp ${k<st.i?"on":k===st.i?"now":""}">${k<st.i?"✓":k+1}</div>`).join("")}</div>
+ <p class="riddle">${esc(r.text)}</p>
+ <label for="cd" style="font-weight:600">Word on the sticker</label>
+ <input id="cd" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Type it exactly">
+ <div class="row"><button class="btn" id="chk">Unlock next</button><button class="ghost" id="hb">${st.hint?"Hint shown":"Hint (+"+PEN+" s)"}</button></div>
+ <div id="hintBox">${st.hint?`<div class="hint">Look near the <b>${esc(r.place.toLowerCase())}</b>.</div>`:""}</div>
+ <p class="msg" id="m"></p>`;
+ const draw=()=>{const s=Math.floor((Date.now()-st.start)/1000)+st.pen;const c=$("#clk");if(c)c.textContent=fmt(s)};draw();tick=setInterval(draw,1000);
+ $("#hb").onclick=()=>{if(st.hint)return;st.hint=true;st.pen+=PEN;save();game(ids)};
+ const check=()=>{const v=norm($("#cd").value);const m=$("#m");
+  if(!v){m.className="msg bad";m.textContent="Type the word printed on the sticker.";return}
+  if(v!==r.code&&!(r.code.length>=5&&near(v,r.code))){m.className="msg bad";m.textContent="That's not this sticker's word. Wrong spot, or a typo?";return}
+  st.i++;st.hint=false;if(st.i>=st.order.length)st.sec=Math.floor((Date.now()-st.start)/1000)+st.pen;save();game(ids)};
+ $("#chk").onclick=check;$("#cd").onkeydown=e=>{if(e.key==="Enter")check()};
+}
+
+/* ---------- host desk ---------- */
+let sel=ls.get("afhunt:host:sel")||[1,2,3,4,5,6,7,8],finishers=[],db=null,hostReady=false;
+function showHost(){clearInterval(tick);$(".wrap").style.display="none";$("#host").style.display="block";
+ if(!$("#host .top")){const top=document.querySelector(".top").cloneNode(true);top.querySelector("b").textContent="Sky Beach · Host desk";const a=document.createElement("a");a.href="#";a.textContent="Back to game";top.append(a);$("#host").prepend(top)}
+ if(!hostReady){hostReady=true;initHost()}renderPicks();renderBoard()}
+function renderPicks(){
+ $("#picks").innerHTML=R.map(r=>`<label class="pick"><input type="checkbox" data-id="${r.id}" ${sel.includes(r.id)?"checked":""}><div><b>${r.id}. ${r.place}</b><span>${r.theme}<span class="w"> · sticker word ${r.code}</span></span></div></label>`).join("");
+ $("#picks").querySelectorAll("input").forEach(c=>c.onchange=()=>{const id=+c.dataset.id;sel=c.checked?[...sel,id].sort((a,b)=>a-b):sel.filter(x=>x!==id);ls.set("afhunt:host:sel",sel);renderLink()});
+ renderLink()}
+function renderLink(){const h="#play-"+sel.join("-");$("#hashOut").textContent=sel.length<2?"Pick at least 2":h;$("#pickCount").textContent=sel.length+" stickers selected.";$("#tryIt").onclick=()=>{location.hash=h.slice(1)}}
+function parseTime(t){const m=t.trim().match(/^(\d+)[:.](\d{1,2})$/);return m?(+m[1])*60+(+m[2]):(/^\d+$/.test(t.trim())?+t.trim():NaN)}
+function renderBoard(){const list=finishers.slice().sort((a,b)=>(b.ok-a.ok)||(a.sec-b.sec));let place=0;
+ $("#board").innerHTML=list.length?list.map(f=>{const p=f.ok?++place:"";return`<tr><td>${p&&p<=3?"<b>"+p+(p===1?"st":p===2?"nd":"rd")+"</b>":p}</td><td>${esc(f.name)}</td><td class="n">${fmt(f.sec)}</td><td><span class="tag ${f.ok?"t-ok":"t-no"}">${f.ok?"Checked":"Code wrong"}</span></td><td><button class="ghost" data-del="${esc(f.id)}" style="min-height:36px;padding:0 10px">Remove</button></td></tr>`}).join(""):`<tr><td colspan="5" class="small">No finishers yet. The fastest checked time goes to the top.</td></tr>`;
+ $("#board").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delF(b.dataset.del))}
+async function initHost(){
+ $("#showW").onclick=()=>{const p=$("#picks");p.classList.toggle("show");$("#showW").textContent=p.classList.contains("show")?"Hide sticker words":"Show sticker words"};
+ $("#copyHash").onclick=async()=>{try{await navigator.clipboard.writeText($("#hashOut").textContent);$("#copyMsg").textContent="Copied."}catch(e){$("#copyMsg").textContent="Copy didn't work here, so select the text above instead."}};
+ $("#addF").onclick=addF;
+ finishers=ls.get("afhunt:host:finishers")||[];renderBoard();$("#store").textContent="Saved on this device.";
+ let timer=setTimeout(()=>{},10000);
+ try{const c=window.claude&&await window.claude.use("db");clearTimeout(timer);if(c){db=c;
+  db.collection("finishers").onSnapshot(s=>{finishers=s.docs.map(d=>({id:d.id,...d.data()}));renderBoard();$("#store").textContent="Saved to the page, so the list is the same on any device you sign in on."},()=>{db=null})}}catch(e){clearTimeout(timer)}}
+async function addF(){const name=$("#fName").value.trim(),sec=parseTime($("#fTime").value),code=norm($("#fCode").value),m=$("#fMsg");
+ if(!name||isNaN(sec)||code.length!==4){m.className="msg bad";m.textContent="Fill in the name, a time like 12:40, and the 4-letter code.";return}
+ const ok=badgeFor(name,sec)===code,f={id:"f"+Date.now(),name,sec,ok,at:Date.now()};
+ m.className="msg "+(ok?"good":"bad");m.textContent=ok?name+" checked: "+fmt(sec)+".":"The code doesn't match that name and time. Check the spelling of the name on their screen.";
+ if(db){try{await db.collection("finishers").doc(f.id).set(f)}catch(e){finishers.push(f);ls.set("afhunt:host:finishers",finishers);renderBoard()}}
+ else{finishers.push(f);ls.set("afhunt:host:finishers",finishers);renderBoard()}
+ if(ok){$("#fName").value="";$("#fTime").value="";$("#fCode").value=""}}
+async function delF(id){if(db){try{await db.collection("finishers").doc(id).delete();return}catch(e){}}finishers=finishers.filter(f=>f.id!==id);ls.set("afhunt:host:finishers",finishers);renderBoard()}
+
+window.addEventListener("hashchange",setFromHash);setFromHash();
+}
+</script>
+</body>
+</html>
