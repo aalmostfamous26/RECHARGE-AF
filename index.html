@@ -52,6 +52,12 @@ input,select{width:100%;min-height:48px;border-radius:12px;border:2px solid var(
 .team b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;line-height:1.1}
 .team span{font-size:14px;font-weight:600;opacity:.9}
 .team[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--pass) inset}
+.guide{background:light-dark(#f4f1f2,#221b1e);border-radius:14px;padding:12px 14px;margin:14px 0;font-size:15px}.guide .gh{display:block;font-size:13px;font-weight:700;color:var(--mute);margin-bottom:2px}.guide p{margin:0}.guide ol{margin:4px 0 0;padding-left:20px}
+.names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.names button{min-height:48px;padding:0 10px}
+.mates{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.mates span{border-radius:99px;padding:5px 12px;font-weight:600;font-size:14px}
+.champ{border-radius:16px;padding:14px 16px;margin-top:16px}.champ span{display:block;font-size:14px;font-weight:600}.champ b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px;line-height:1.15;margin:2px 0}
+.crew{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.crew button{min-height:48px;padding:0 10px}
+.cnt{width:100%;border-collapse:collapse;font-size:15px}.cnt td{padding:6px 4px;border-bottom:1px solid var(--line)}.cnt td.n{text-align:right;font-weight:700}
 .chip{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
 </style>
 <div class="wrap" id="guest">
@@ -74,53 +80,76 @@ th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);white-
 .t-ok{background:var(--ok);color:#fff}.t-no{background:var(--bad);color:#fff}
 #words{display:none}#words.show{display:block}
 .gl{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.gl span{border:2px solid var(--line);border-radius:99px;padding:4px 6px 4px 12px;font-size:14px;display:inline-flex;align-items:center;gap:4px}.gl button{min-height:28px;padding:0 8px;background:transparent;color:var(--mute)}
-.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}.roster div{border-radius:14px;padding:12px 14px}.roster b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px;display:block;margin-bottom:4px}.roster li{font-size:15px}.roster .cap{background:none;border:0;padding:2px 0;min-height:30px;font-weight:600;text-align:left}.roster details{margin-top:8px}.roster summary{cursor:pointer;font-weight:700;min-height:32px}.qr{background:#fff;border-radius:10px;padding:8px;margin-top:8px;max-width:220px}.qr svg{display:block;width:100%;height:auto}.cl{font-size:12px;overflow-wrap:anywhere;margin-top:6px;opacity:.9}.roster ul{margin:0;padding-left:18px}
+.roster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px;margin-top:14px}.roster div{border-radius:14px;padding:12px 14px}.roster b{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:18px;display:block;margin-bottom:4px}.roster li{font-size:15px}.fin{display:flex;gap:8px;align-items:center;min-height:34px;font-size:15px;font-weight:600}.fin input{width:20px;min-height:20px;accent-color:#161214}.pod{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.pod div{flex:1 1 140px;border-radius:14px;padding:12px 14px;color:#fff;font-size:18px;font-weight:700}.pod b{display:block;font-family:"Archivo Black",sans-serif;font-weight:400;font-size:26px}.roster .cap{background:none;border:0;padding:2px 0;min-height:30px;font-weight:600;text-align:left}.roster details{margin-top:8px}.roster summary{cursor:pointer;font-weight:700;min-height:32px}.qr{background:#fff;border-radius:10px;padding:8px;margin-top:8px;max-width:220px}.qr svg{display:block;width:100%;height:auto}.cl{font-size:12px;overflow-wrap:anywhere;margin-top:6px;opacity:.9}.roster ul{margin:0;padding-left:18px}.qr.big{max-width:300px}.over{position:fixed;inset:0;background:#fff;color:#161214;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;z-index:9}.over[hidden]{display:none}.over .qr{width:min(88vw,88vh - 140px);max-width:none;padding:0}.over p{font-size:20px;font-weight:700;margin:0}.over .btn{background:#161214;color:#fff;min-width:160px}.tbq{background:light-dark(#f4f1f2,#221b1e);border-radius:12px;padding:12px 14px;margin-top:10px}
+</style>
+<style>
+.lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-top:12px}
+.lv>div{border-radius:16px;padding:14px 16px}
+.lv h3{font-family:"Archivo Black",sans-serif;font-weight:400;font-size:20px;margin:0 0 2px}
+.lv .meta{font-size:14px;font-weight:600;opacity:.92}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.35);margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:currentColor;border-radius:99px}
+.lv table{margin-top:8px;font-size:14px;color:inherit}.lv td{border-bottom:1px solid rgba(255,255,255,.25);padding:4px 2px}.lv td.n{text-align:right;font-weight:700}
+.lv .ch{margin-top:8px;font-weight:700}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
+.big-go{font-size:22px;min-height:64px;width:100%}
+.printbtn{display:inline-block;margin-top:8px}
+@media print{body{background:#fff}.host>*:not(#printQr){display:none!important}#printQr{display:flex!important}}
+#printQr{display:none;flex-direction:column;align-items:center;gap:18px;padding:40px;text-align:center;color:#161214}
+#printQr h1{font-size:44px}#printQr .qr{width:120mm;max-width:none;padding:0}
 </style>
 <div class="host" id="host">
-  <div class="top"><b>Sky Beach · Host desk</b><a href="#">Back to game</a></div>
+  <div class="top"><b>Sky Beach · Host desk</b><span id="conn" class="small" style="color:var(--onbg)"></span></div>
+
   <div class="card">
-    <h2>1. Check guests in</h2>
-    <p class="small">Hand this phone to each guest as they arrive, or type their names yourself. When everyone is in, make the teams.</p>
-    <div class="row"><input id="gName" maxlength="30" placeholder="Guest's name" autocomplete="off"><button class="btn" id="addG" style="flex:0 1 120px">Add</button></div>
-    <p class="msg" id="gMsg"></p>
-    <div id="guests" class="gl"></div>
-    <div class="row"><label for="tSize" style="flex:0 1 auto;align-self:center;font-weight:600">People per team</label><select id="tSize" style="flex:0 1 120px"></select><button class="btn" id="mk">Make teams</button></div>
-    <p class="small" id="mkNote"></p>
-    <div id="roster" class="roster"></div>
-    <p class="small" id="capHelp" style="display:none">★ marks each team's captain, the one phone that plays for the team. Tap a name to change the captain. Then open "Captain's QR code" and let that captain scan it: their phone joins straight into their team.</p>
-    <div class="row" id="rosterBtns" style="display:none"><button class="ghost" id="shuf">Shuffle again</button><button class="ghost" id="clearG">Clear all names</button></div>
-  </div>
-  <div class="card">
-    <h2>2. Hiding spots and the guest link</h2>
-    <p class="small">The number of teams comes from step 1. Each team finds 5 stickers in its own colour. Untick any spot your venue doesn't have.</p>
-    <label for="tCount" style="font-weight:600">Number of teams</label>
-    <select id="tCount"></select>
+    <h2>1. Set up the party</h2>
+    <p class="small">For 30 guests: 3 teams of about 10, 8 riddles per team. Untick any spot your venue doesn't have. Do this before you print.</p>
+    <div class="row"><div><label for="tCount" style="font-weight:600">Teams</label><select id="tCount"></select></div><div><label for="tPer" style="font-weight:600">Riddles per team</label><select id="tPer"></select></div></div>
     <div class="picks" id="picks"></div>
-    <p style="margin:16px 0 0"><b id="pickCount"></b> Guests open the game with this ending on the link:</p>
-    <div class="linkbox" id="hashOut"></div>
-    <div class="row"><button class="btn" id="copyHash">Copy</button><button class="ghost" id="tryIt">Test it as a guest</button></div>
-    <p class="msg" id="copyMsg"></p>
-  </div>
-  <div class="card">
-    <h2>3. Where each team's stickers go</h2>
-    <p class="small">Hide each colour in its own nook at a spot, so teams can't copy each other. Keep this away from guests.</p>
-    <div class="row"><button class="ghost" id="showW">Show the hiding map</button></div>
+    <p style="margin:14px 0 0"><b id="pickCount"></b></p>
+    <div class="row"><button class="ghost" id="showW">Show the hiding map</button><button class="ghost" id="newRoom">Clear test runs</button></div>
+    <p class="msg" id="roomMsg"></p>
     <div id="words" class="scroll"></div>
   </div>
+
   <div class="card">
-    <h2>4. Check finishers</h2>
-    <p class="small">When a team finishes, they show you their colour, time and a 4-letter code. The code proves the time is real.</p>
-    <div class="row"><select id="fTeam"></select><input id="fTime" placeholder="Time, e.g. 12:40" inputmode="numeric"><input id="fCode" placeholder="Code" maxlength="4" autocapitalize="characters"></div>
-    <div class="row"><button class="btn" id="addF">Add finisher</button></div>
-    <p class="msg" id="fMsg"></p>
-    <div class="scroll"><table><thead><tr><th>Place</th><th>Team</th><th style="text-align:right">Time</th><th>Code</th><th></th></tr></thead><tbody id="board"></tbody></table></div>
-    <p class="small" id="store"></p>
+    <h2>2. Join QR for the captains</h2>
+    <p class="small">One captain per team scans this. They pick their team colour and type their teammates' names. You don't need to type any names. The QR stays the same all night, so you can print it in advance.</p>
+    <div class="qr big" id="joinQr"></div>
+    <div class="row"><button class="btn" id="bigQr">Show QR full screen</button><button class="ghost" id="copyJoin">Copy join link</button><button class="ghost" id="tryIt">Test as a captain</button></div>
+    <p class="msg" id="joinMsg"></p>
   </div>
+
   <div class="card">
-    <h2>5. Golden sticker final</h2>
-    <p class="small">Once the fastest team is checked, hide the one gold sticker somewhere new while the winners wait in the event room. On "go", the whole winning team races to find it. Whoever brings it back first wins the big prize.</p>
+    <h2>3. Say GO</h2>
+    <p class="small">When every team has joined (you'll see them below), read the rules out, then tap GO. Every captain's clock starts at the same moment.</p>
+    <button class="btn big-go" id="goBtn">GO! Start every team's clock</button>
+    <p class="msg" id="goMsg"></p>
+  </div>
+
+  <div class="card">
+    <h2>4. Live teams</h2>
+    <p class="small" id="liveNote">Teams appear here as soon as their captain joins. Progress, riddles cracked and the team champion update live.</p>
+    <div class="lv" id="live"></div>
+  </div>
+
+  <div class="card">
+    <h2>5. Champions and the golden final</h2>
+    <p class="small">Each team's champion is the person who cracked the most riddles. If it's a tie, read a tie-breaker riddle to the tied players and pick the winner. Then the champions race for the gold, silver and bronze stickers.</p>
+    <div id="champs"></div>
+    <div class="row"><button class="ghost" id="tbBtn">Tie-breaker riddle</button></div>
+    <div id="tb"></div>
     <div id="gold"></div>
   </div>
+
+  <div class="card">
+    <details><summary style="font-weight:700;cursor:pointer;min-height:36px">Backup: no internet? Check a team by hand</summary>
+    <p class="small">If the live view isn't updating, a finished team can show you their screen. Enter their colour, time and 4-letter code to check the time is real.</p>
+    <div class="row"><select id="fTeam"></select><input id="fTime" placeholder="Time, e.g. 12:40" inputmode="numeric"><input id="fCode" placeholder="Code" maxlength="4" autocapitalize="characters"></div>
+    <div class="row"><button class="btn" id="addF">Check</button></div>
+    <p class="msg" id="fMsg"></p></details>
+  </div>
+  <div class="over" id="over" hidden><div class="qr" id="overQr"></div><p>Captains: scan to join</p><button class="btn" id="closeOver">Close</button></div>
+  <div id="printQr"><h1>Sky Beach Sticker Hunt</h1><p style="font-size:22px;font-weight:700;margin:0">Team captains: scan to join</p><div class="qr" id="printQrImg"></div><p style="font-size:16px;margin:0">One phone per team</p></div>
 </div>
 
 <script>
@@ -2425,8 +2454,8 @@ var qrcode = function() {
 </script>
 <script>
 {
-const D={"spots": [[1, "Edge of the sand"], [2, "Sun lounger"], [3, "Beach umbrella"], [4, "Bar counter"], [5, "BBQ grill"], [6, "Jet pool"], [7, "Changing room door"], [8, "Event room door"], [9, "Sun garden plants"], [10, "Speaker"], [11, "Food table"], [12, "Glass railing / view"]], "teams": [{"name": "Red", "vibe": "Fire", "bg": "#e63329", "fg": "#ffffff", "words": ["FLAME", "EMBER", "BLAZE", "SPARK", "CHILI", "LAVA", "TORCH", "SMOKE", "COMET", "PHOENIX", "DRAGON", "INFERNO"], "r": ["Ground-up rock baked by a million suns. Down there it should meet the waves, but up here it meets the sky. Your sticker hides where it stops.", "I stretch out all day and never get tired, with a back that tilts but no spine. Whoever lies on me wants to burn a little. Your sticker is on me.", "I have ribs but no heart, and I only fight the fire in the sky. Folded, I am a stick; open, I am a roof. Look beneath me.", "Some things handed across me are on fire, some are on ice. One side works, the other side waits. Search my surface and my edges.", "I breathe smoke, wear a lid and turn raw into ready. Never touch me: your sticker waits on my neighbour.", "I am water that never gets cold and never sits still. I boil without burning. Stay dry and search my rim.", "Dry goes in, wet comes out, and nobody sees what happens in between. Your sticker guards my entrance.", "I was the first thing everyone touched tonight. I swing but I never sing. Look on me or right beside me.", "I drink light and water and burn nothing, yet I grow every day you are not looking. Search between the green.", "My voice fills the whole floor, but I have no mouth and no lungs. Track the heat of the beat.", "I am loaded up again and again, and emptied faster every time. Search where the plates land.", "I am a wall you can see straight through, and I keep you from a very long fall. Your sticker is where I stand."]}, {"name": "Blue", "vibe": "Ocean", "bg": "#2b5cff", "fg": "#ffffff", "words": ["WAVE", "TIDE", "SHELL", "CORAL", "PEARL", "REEF", "DOLPHIN", "LAGOON", "ANCHOR", "WHALE", "SAILOR", "OCTOPUS"], "r": ["Every beach is made of me, but this one has no tide to wash me away. Walk the shoreline where I end.", "Like a raft on dry land, I float beside the water without ever getting wet. Lie back and look closely at me.", "I open like a jellyfish when the sun gets fierce and close again when it is gone. Look under my canopy.", "Sailors once traded stories across me while the captain poured. One side serves, the other waits. Check my surface and my edges.", "Fish would fear me: I am hot and smoky, and I wear a lid like a clam. Your sticker swims on the table beside me, not on me.", "I am a tiny sea that is always warm, always bubbling, always restless. Stay out of me and search my edge.", "Behind me, landlubbers turn into swimmers in private. Your sticker is at my entrance.", "Every vessel tonight docked here first. I open and close but never sail. Search on me or beside me.", "I am the seaweed of the sky garden, rooted and reaching for light. Search among my fronds.", "My waves are made of sound, not water. Follow them back to where they start.", "Hungry crews keep dropping anchor at me, and what sits on me never stays for long. Look around my plates.", "I am a clear wall at the edge of this deck, like the side of a ship. Beyond me, the city spreads like a sea of lights."]}, {"name": "Green", "vibe": "Jungle", "bg": "#13a05a", "fg": "#ffffff", "words": ["PARROT", "TIGER", "BAMBOO", "VINE", "FERN", "TOUCAN", "PANTHER", "LOTUS", "MONKEY", "CANOPY", "ORCHID", "GECKO"], "r": ["Explorer, you have found a desert floating in the sky, with no sea for miles. Track its border.", "Base camp's beds are outside, built for lying in the open sun. Find one and inspect it.", "In the rainforest, giant leaves keep the sun off. Up here, something man-made does that job. Look under its roof.", "Every expedition ends at the watering hole, where the guide pours and the travellers wait. Inspect its top and edges.", "Tonight's campfire is tame: it lives in a metal box with a lid. Your clue is on the table beside the fire, never on the flames.", "A hot spring bubbles in the middle of the wild. Keep your boots dry and inspect its rim.", "Explorers swap their gear behind this door and come out ready for the water. Inspect the entrance.", "This is the gateway to base camp, and every explorer crossed it tonight. Look on it or right beside it.", "The only real wildlife up here never moves and never stops growing. Search the leaves.", "Somewhere, the drums of the tribe never stop. Track the beat to its source.", "The expedition's supplies keep vanishing from one place. Investigate where the plates are.", "From this lookout, the concrete jungle stretches to the horizon. Find the clear wall at the edge."]}, {"name": "Yellow", "vibe": "Sunshine", "bg": "#f5c000", "fg": "#161214", "words": ["SUNNY", "HONEY", "LEMON", "MANGO", "DAISY", "BANANA", "GOLDEN", "SUNRISE", "CANARY", "BUTTER", "CITRUS", "POPCORN"], "r": ["I am warm and golden, I get stuck between your toes, and I was carried up here far from the sea. Smile along my edge.", "I am the laziest seat in the house, built for lying back and catching rays. Look closely at me.", "I am the sun's polite little rival: I bloom when it is bright and fold when it is gone. Look underneath.", "Happy glasses slide across me all night. Someone mixes on one side, someone grins on the other. Check my top and edges.", "Sizzle, smoke and a lid: sunny days smell like me. Your sticker is basking on the table beside me, not on me.", "I am a warm, happy pool full of tickly bubbles. Keep your feet dry and check around my rim.", "Clothes go in, swimwear comes out, and nobody peeks. Your sticker is at my entrance.", "I am the first hello and the last goodbye of tonight. Look on me or right beside me.", "I am a sun fan too: I turn my face to it and grow a little every day. Search among my leaves.", "I keep the good vibes going but never take a bow. Follow the happy sound.", "Everything good on me disappears with a smile. Check around my plates.", "From here you can wave hello to the whole city. I am the clear wall at the edge with the brightest view."]}, {"name": "Purple", "vibe": "Mystery", "bg": "#7a35e8", "fg": "#ffffff", "words": ["CLUE", "SHADOW", "RIDDLE", "SECRET", "CIPHER", "MASK", "RAVEN", "ENIGMA", "ALIBI", "PHANTOM", "MOONLIT", "KEYHOLE"], "r": ["Exhibit A, detective: grains that belong by the sea, found high above the city. The clue lies where they end.", "The suspect was last seen lying down in the open, pretending to sunbathe. Search the place they lay.", "Someone is hiding in the shade. Find what casts the shadow, and look beneath it.", "Every mystery has a witness who serves the drinks. Search the surface between the server and the served.", "Something is cooking under a lid, and it is not just the evidence. Check the table beside it, never the heat itself.", "Bubbles rise in the warm water, but the clue stayed dry. Search the rim, detective.", "Behind this door, people change how they appear: dressed going in, ready to swim coming out. Check the entrance.", "Every suspect tonight entered through the same place. Examine it, on it or right beside it.", "The witness never speaks and never moves, but grows a little more each day. Search among its leaves.", "Listen carefully, detective. The sound everyone hears is hiding the next clue. Find where it starts.", "Crumbs lead back to the scene of the crime. Search where the plates are.", "A good detective sees the whole city. Go to the clear wall at the edge."]}, {"name": "Orange", "vibe": "Party", "bg": "#ff7a1a", "fg": "#161214", "words": ["DISCO", "CONFETTI", "GROOVE", "TANGO", "SALSA", "BOOGIE", "ENCORE", "BALLOON", "SPARKLER", "REMIX", "CONGA", "LIMBO"], "r": ["This beach party has everything except the sea. Dance along its border and look carefully.", "Need a break from dancing? Find the outdoor bed made for lying in the sun, and check it.", "When the party gets too hot, something opens up to cool you down. Look under it.", "Every round of the night gets ordered here, and someone is always waiting across it. Check its top and edges.", "The party snacks start life here, sizzling under a lid. Your sticker is on the table beside it, not on it.", "This is the bubbliest party on the floor. Stay out of the water and check the rim.", "The pool-party outfits go on behind this door. Check the entrance.", "This is where the party began: every guest walked through it. Look on it or right beside it.", "These guests never dance, but they grow taller all night. Search among the leaves.", "Turn it up! The next clue lives where the beat is born.", "This is the party's favourite refuelling stop. Check around the plates.", "This is the best selfie spot, with the city lights behind you. Find the clear wall at the edge."]}], "decoys": ["SEAGULL", "FLAMINGO", "CABANA", "SANDAL"], "nudges": ["Take your shoes off here.", "Where people lie down outside.", "Look up when the sun is strong.", "Where the drinks come from.", "Follow your nose to the cooking.", "The warm, bubbly water.", "Where swimmers get ready.", "How you got into the party.", "Something green and alive.", "Just listen.", "Where the snacks are.", "Go to the very edge."], "per": 5};
-const SP=D.spots, TM=D.teams, DECOYS=D.decoys, NUDGE=D.nudges, PER=D.per, PEN1=30, PEN2=60, DPEN=30;
+const D={"spots": [[1, "Edge of the sand"], [2, "Sun lounger"], [3, "Beach umbrella"], [4, "Bar counter"], [5, "BBQ grill"], [6, "Jet pool"], [7, "Changing room door"], [8, "Event room door"], [9, "Sun garden plants"], [10, "Speaker"], [11, "Food table"], [12, "Glass railing / view"]], "teams": [{"name": "Red", "vibe": "Fire", "bg": "#e63329", "fg": "#ffffff", "words": ["FLAME", "EMBER", "BLAZE", "SPARK", "CHILI", "LAVA", "TORCH", "SMOKE", "COMET", "PHOENIX", "DRAGON", "INFERNO"], "r": ["Ground-up rock baked by a million suns. Down there it should meet the waves, but up here it meets the sky. Your sticker hides where it stops.", "I stretch out all day and never get tired, with a back that tilts but no spine. Whoever lies on me wants to burn a little. Your sticker is on me.", "I have ribs but no heart, and I only fight the fire in the sky. Folded, I am a stick; open, I am a roof. Look beneath me.", "Some things handed across me are on fire, some are on ice. One side works, the other side waits. Search my surface and my edges.", "I breathe smoke, wear a lid and turn raw into ready. Never touch me: your sticker waits on my neighbour.", "I am water that never gets cold and never sits still. I boil without burning. Stay dry and search my rim.", "Dry goes in, wet comes out, and nobody sees what happens in between. Your sticker guards my entrance.", "I was the first thing everyone touched tonight. I swing but I never sing. Look on me or right beside me.", "I drink light and water and burn nothing, yet I grow every day you are not looking. Search between the green.", "My voice fills the whole floor, but I have no mouth and no lungs. Track the heat of the beat.", "I am loaded up again and again, and emptied faster every time. Search where the plates land.", "I am a wall you can see straight through, and I keep you from a very long fall. Your sticker is where I stand."]}, {"name": "Blue", "vibe": "Ocean", "bg": "#2b5cff", "fg": "#ffffff", "words": ["WAVE", "TIDE", "SHELL", "CORAL", "PEARL", "REEF", "DOLPHIN", "LAGOON", "ANCHOR", "WHALE", "SAILOR", "OCTOPUS"], "r": ["Every beach is made of me, but this one has no tide to wash me away. Walk the shoreline where I end.", "Like a raft on dry land, I float beside the water without ever getting wet. Lie back and look closely at me.", "I open like a jellyfish when the sun gets fierce and close again when it is gone. Look under my canopy.", "Sailors once traded stories across me while the captain poured. One side serves, the other waits. Check my surface and my edges.", "Fish would fear me: I am hot and smoky, and I wear a lid like a clam. Your sticker swims on the table beside me, not on me.", "I am a tiny sea that is always warm, always bubbling, always restless. Stay out of me and search my edge.", "Behind me, landlubbers turn into swimmers in private. Your sticker is at my entrance.", "Every vessel tonight docked here first. I open and close but never sail. Search on me or beside me.", "I am the seaweed of the sky garden, rooted and reaching for light. Search among my fronds.", "My waves are made of sound, not water. Follow them back to where they start.", "Hungry crews keep dropping anchor at me, and what sits on me never stays for long. Look around my plates.", "I am a clear wall at the edge of this deck, like the side of a ship. Beyond me, the city spreads like a sea of lights."]}, {"name": "Green", "vibe": "Jungle", "bg": "#13a05a", "fg": "#ffffff", "words": ["PARROT", "TIGER", "BAMBOO", "VINE", "FERN", "TOUCAN", "PANTHER", "LOTUS", "MONKEY", "CANOPY", "ORCHID", "GECKO"], "r": ["Explorer, you have found a desert floating in the sky, with no sea for miles. Track its border.", "Base camp's beds are outside, built for lying in the open sun. Find one and inspect it.", "In the rainforest, giant leaves keep the sun off. Up here, something man-made does that job. Look under its roof.", "Every expedition ends at the watering hole, where the guide pours and the travellers wait. Inspect its top and edges.", "Tonight's campfire is tame: it lives in a metal box with a lid. Your clue is on the table beside the fire, never on the flames.", "A hot spring bubbles in the middle of the wild. Keep your boots dry and inspect its rim.", "Explorers swap their gear behind this door and come out ready for the water. Inspect the entrance.", "This is the gateway to base camp, and every explorer crossed it tonight. Look on it or right beside it.", "The only real wildlife up here never moves and never stops growing. Search the leaves.", "Somewhere, the drums of the tribe never stop. Track the beat to its source.", "The expedition's supplies keep vanishing from one place. Investigate where the plates are.", "From this lookout, the concrete jungle stretches to the horizon. Find the clear wall at the edge."]}, {"name": "Yellow", "vibe": "Sunshine", "bg": "#f5c000", "fg": "#161214", "words": ["SUNNY", "HONEY", "LEMON", "MANGO", "DAISY", "BANANA", "GOLDEN", "SUNRISE", "CANARY", "BUTTER", "CITRUS", "POPCORN"], "r": ["I am warm and golden, I get stuck between your toes, and I was carried up here far from the sea. Smile along my edge.", "I am the laziest seat in the house, built for lying back and catching rays. Look closely at me.", "I am the sun's polite little rival: I bloom when it is bright and fold when it is gone. Look underneath.", "Happy glasses slide across me all night. Someone mixes on one side, someone grins on the other. Check my top and edges.", "Sizzle, smoke and a lid: sunny days smell like me. Your sticker is basking on the table beside me, not on me.", "I am a warm, happy pool full of tickly bubbles. Keep your feet dry and check around my rim.", "Clothes go in, swimwear comes out, and nobody peeks. Your sticker is at my entrance.", "I am the first hello and the last goodbye of tonight. Look on me or right beside me.", "I am a sun fan too: I turn my face to it and grow a little every day. Search among my leaves.", "I keep the good vibes going but never take a bow. Follow the happy sound.", "Everything good on me disappears with a smile. Check around my plates.", "From here you can wave hello to the whole city. I am the clear wall at the edge with the brightest view."]}, {"name": "Purple", "vibe": "Mystery", "bg": "#7a35e8", "fg": "#ffffff", "words": ["CLUE", "SHADOW", "RIDDLE", "SECRET", "CIPHER", "MASK", "RAVEN", "ENIGMA", "ALIBI", "PHANTOM", "MOONLIT", "KEYHOLE"], "r": ["Exhibit A, detective: grains that belong by the sea, found high above the city. The clue lies where they end.", "The suspect was last seen lying down in the open, pretending to sunbathe. Search the place they lay.", "Someone is hiding in the shade. Find what casts the shadow, and look beneath it.", "Every mystery has a witness who serves the drinks. Search the surface between the server and the served.", "Something is cooking under a lid, and it is not just the evidence. Check the table beside it, never the heat itself.", "Bubbles rise in the warm water, but the clue stayed dry. Search the rim, detective.", "Behind this door, people change how they appear: dressed going in, ready to swim coming out. Check the entrance.", "Every suspect tonight entered through the same place. Examine it, on it or right beside it.", "The witness never speaks and never moves, but grows a little more each day. Search among its leaves.", "Listen carefully, detective. The sound everyone hears is hiding the next clue. Find where it starts.", "Crumbs lead back to the scene of the crime. Search where the plates are.", "A good detective sees the whole city. Go to the clear wall at the edge."]}, {"name": "Orange", "vibe": "Party", "bg": "#ff7a1a", "fg": "#161214", "words": ["DISCO", "CONFETTI", "GROOVE", "TANGO", "SALSA", "BOOGIE", "ENCORE", "BALLOON", "SPARKLER", "REMIX", "CONGA", "LIMBO"], "r": ["This beach party has everything except the sea. Dance along its border and look carefully.", "Need a break from dancing? Find the outdoor bed made for lying in the sun, and check it.", "When the party gets too hot, something opens up to cool you down. Look under it.", "Every round of the night gets ordered here, and someone is always waiting across it. Check its top and edges.", "The party snacks start life here, sizzling under a lid. Your sticker is on the table beside it, not on it.", "This is the bubbliest party on the floor. Stay out of the water and check the rim.", "The pool-party outfits go on behind this door. Check the entrance.", "This is where the party began: every guest walked through it. Look on it or right beside it.", "These guests never dance, but they grow taller all night. Search among the leaves.", "Turn it up! The next clue lives where the beat is born.", "This is the party's favourite refuelling stop. Check around the plates.", "This is the best selfie spot, with the city lights behind you. Find the clear wall at the edge."]}], "decoys": ["SEAGULL", "FLAMINGO", "CABANA", "SANDAL"], "nudges": ["Take your shoes off here.", "Where people lie down outside.", "Look up when the sun is strong.", "Where the drinks come from.", "Follow your nose to the cooking.", "The warm, bubbly water.", "Where swimmers get ready.", "How you got into the party.", "Something green and alive.", "Just listen.", "Where the snacks are.", "Go to the very edge."], "room": "af26sky8q3", "per": 5};
+const SP=D.spots, TM=D.teams, DECOYS=D.decoys, NUDGE=D.nudges, PER0=8, PEN1=30, PEN2=60, DPEN=30;
 const $=s=>document.querySelector(s), esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const hash=s=>{let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
 const badgeFor=(t,sec)=>{const A="ABCDEFGHJKLMNPQRSTUVWXYZ";let h=hash("team"+t+"|"+sec+"|sky-hunt"),o="";for(let i=0;i<4;i++){o+=A[h%24];h=Math.floor(h/24)}return o};
@@ -2434,149 +2463,208 @@ const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const norm=s=>s.toUpperCase().replace(/[^A-Z]/g,"");
 const near=(a,b)=>{if(Math.abs(a.length-b.length)>1)return false;const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]<=1};
 const gcd=(a,b)=>b?gcd(b,a%b):a;
-function routes(ids,T){const n=ids.length,k=Math.min(PER,n),st=[5,7,3,1].find(x=>gcd(x,n)===1)||1,P=ids.map((_,i)=>ids[(i*st)%n]);
+function routes(ids,T,PER){const n=ids.length,k=Math.min(PER,n),st=[5,7,3,1].find(x=>gcd(x,n)===1)||1,P=ids.map((_,i)=>ids[(i*st)%n]);
  const out=[];for(let t=0;t<T;t++){const s0=t*k+Math.floor(t*k/n);let r=Array.from({length:k},(_,j)=>P[(s0+j)%n]);if(t%2)r.reverse();const used=new Set(out.map(o=>o[0]));let c=r.findIndex(x=>!used.has(x));if(c<0)c=0;out.push(r.slice(c).concat(r.slice(0,c)))}return out}
+const encN=s=>"n"+[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,"0")).join("");
+const decN=h=>{try{return new TextDecoder().decode(new Uint8Array(h.slice(1).match(/../g).map(x=>parseInt(x,16))))}catch(e){return null}};
 const word=(t,sid)=>TM[t].words[sid-1];
 const ls={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const paint=t=>{const r=document.documentElement.style;if(t==null){r.removeProperty("--bg");r.removeProperty("--onbg")}else{r.setProperty("--bg",TM[t].bg);r.setProperty("--onbg",TM[t].fg)}};
 
-function parse(){const h=location.hash.slice(1);let T=6,ids=SP.map(s=>s[0]);
- let fix=null;const m=h.match(/^t(\d)((?:-\d+)+?)(?:-team(\d))?$/);
- if(m){T=Math.min(TM.length,Math.max(2,+m[1]));const x=[...new Set(m[2].slice(1).split("-").map(Number))].filter(n=>SP.some(s=>s[0]===n));if(x.length>=3)ids=x;if(m[3]!=null&&+m[3]<T)fix=+m[3]}
- return{T,ids,fix}}
+const ROOM0=D.room, RELAY=window.RELAY_OVERRIDE||"https://ntfy.sh/";
+const topic=r=>"skyhunt-"+r;
+const pub=(room,o)=>{try{return fetch(RELAY+topic(room),{method:"POST",body:JSON.stringify(o)}).then(r=>r.ok).catch(()=>false)}catch(e){return Promise.resolve(false)}};
+function sub(room,on,status){let es=null,closed=false;
+ const open=()=>{if(closed)return;try{es=new EventSource(RELAY+topic(room)+"/sse?since=all");es.onopen=()=>status&&status(true);
+  es.onmessage=e=>{try{const m=JSON.parse(e.data);if(m.event==="message"){on(JSON.parse(m.message),m.time)}}catch(_){}};
+  es.onerror=()=>{status&&status(false)}}catch(e){status&&status(false)}};
+ open();return{close(){closed=true;es&&es.close()}}}
+const joinHash=(T,P,ids,room)=>"#j"+T+"p"+P+"-"+ids.join("-")+"-r"+room;
+function parse(){const h=location.hash.slice(1);let T=3,P=PER0,ids=SP.map(s=>s[0]),room=null;
+ const j=h.match(/^j(\d)p(\d+)((?:-\d+)+?)-r([a-z0-9]{6,24})$/);
+ if(j){T=Math.min(TM.length,Math.max(2,+j[1]));P=Math.min(12,Math.max(3,+j[2]));const x=[...new Set(j[3].slice(1).split("-").map(Number))].filter(n=>SP.some(s=>s[0]===n));if(x.length>=3)ids=x;room=j[4]}
+ return{T,P,ids,room,h}}
 function route(){const h=location.hash.slice(1);if(h==="host"){showHost();return}
- $("#host").style.display="none";$("#guest").style.display="";const {T,ids,fix}=parse();game(T,ids,fix)}
+ $("#host").style.display="none";$("#guest").style.display="";game(parse())}
+const myId=(()=>{let v=ls.get("skyhunt:id");if(!v){v=Math.random().toString(36).slice(2,10);ls.set("skyhunt:id",v)}return v})();
+let pubNow=()=>{};
+const champsOf=(names,credit)=>{const cnt=names.map((n,k)=>({n,c:(credit||[]).filter(x=>x===k).length})).sort((a,b)=>b.c-a.c);const top=cnt.length?cnt[0].c:0;return{cnt,top,ch:cnt.filter(x=>x.c===top&&top>0)}};
 
-/* ---------- guest game ---------- */
-let tick=null;
-function game(T,ids,fix){
- const key="skyhunt:"+T+":"+ids.join("-")+(fix!=null?":"+fix:"");let st=ls.get(key);const app=$("#app");clearInterval(tick);
+/* ---------- captain's phone ---------- */
+let tick=null,gsub=null,CUR=null;const live={claims:{},go:null};
+function game(G){const {T,P,ids,room}=G;
+ const key="skyhunt:c:"+hash(G.h||"");let st=ls.get(key);const app=$("#app");clearInterval(tick);CUR={G,key};
  const save=()=>ls.set(key,st);
- if(!st||st.team==null){paint(null);$("#topTitle").textContent="Sky Beach · Sticker Hunt";
-  let pick=fix;
-  if(fix!=null){const f=TM[fix];paint(fix);$("#topTitle").textContent=f.name+" team · "+f.vibe;
-   app.innerHTML=`<div class="eyebrow">Captain's phone · ${f.name} team</div>
-   <h1>You're the ${f.name} team captain.</h1>
-   <p>This phone plays for your whole team. Gather everyone, read each riddle out loud, and type in the word from each <b>${f.name.toLowerCase()}</b> sticker you find. The clock starts when you tap Start, so wait for the host's signal.</p>
-   <label for="nm" style="display:block;margin-top:18px;font-weight:600">Team nickname (optional)</label>
-   <input id="nm" maxlength="30" placeholder="e.g. The Late Arrivals">
-   <div class="row"><button class="btn" id="go">Start the clock</button></div>
-   <p class="msg bad" id="m"></p>
-   <p class="small">Only ${f.name.toLowerCase()} stickers count. Other colours and fake stickers won't work. Hints cost time: a nudge adds ${PEN1} seconds, the answer adds ${PEN2} more.</p>`;
-  }else{
-  app.innerHTML=`<div class="eyebrow">Party pass · ${T} teams</div>
-  <h1>Pick your team. Find your colour.</h1>
-  <p>Every team has its own colour, its own riddles and its own stickers. Solve a riddle, find a sticker in <b>your</b> colour, and type its word to unlock the next one. Fastest team wins.</p>
-  <div class="teams">${TM.slice(0,T).map((t,i)=>`<button class="team" data-t="${i}" aria-pressed="false" style="background:${t.bg};color:${t.fg}"><b>${t.name}</b><span>${t.vibe}</span></button>`).join("")}</div>
-  <label for="nm" style="display:block;margin-top:18px;font-weight:600">Team nickname (optional)</label>
-  <input id="nm" maxlength="30" placeholder="e.g. The Late Arrivals">
-  <div class="row"><button class="btn" id="go">Start the clock</button></div>
-  <p class="msg bad" id="m"></p>
-  <p class="small">One phone per team. Leave stickers where they are, and only use your own colour. Other colours and fake stickers won't work. Hints cost time: a nudge adds ${PEN1} seconds, the answer adds ${PEN2} more.</p>`;
-  }
+ const guide=s=>`<div class="guide"><span class="gh">What to do now</span>${s}</div>`;
+ pubNow=()=>{const s=ls.get(key);if(s){st=s;send()}};
+ const send=()=>{if(!room||!st||st.team==null)return;pub(room,{k:"st",id:myId,t:st.team,names:st.names||[],nick:st.nick||"",i:st.i||0,P:(st.order||[]).length||P,credit:st.credit||[],pen:st.pen||0,start:st.start||null,sec:st.sec??null,hint:st.hint||0,done:!!(st.order&&st.i>=st.order.length)})};
+ if(room&&!gsub){gsub=sub(room,(m,tm)=>{
+   if(m.k==="reset"){live.claims={};live.go=null;return}
+   if(m.k==="st"&&m.id!==myId){live.claims[m.t]=m}
+   if(m.k==="go"){live.go=m.at||tm*1000;const s=ls.get(CUR.key);if(s&&s.ready&&!s.start){s.start=live.go;ls.set(CUR.key,s);game(CUR.G);pubNow()}}},null)}
+ let drawTaken=()=>{};
+ /* step 1: team colour */
+ if(!st||st.team==null){paint(null);$("#topTitle").textContent="Sky Beach · Sticker Hunt";let pick=null;
+  app.innerHTML=`<div class="eyebrow">Step 1 of 3 · Hello, captain!</div>
+  <h1>Pick your team colour.</h1>
+  ${guide(`<p>You're the captain: this phone plays for your whole team. Pick the colour the host gave your team.</p>`)}
+  <div class="teams" id="taken">${TM.slice(0,T).map((t,i)=>`<button class="team" data-t="${i}" aria-pressed="false" style="background:${t.bg};color:${t.fg}"><b>${t.name}</b><span>${t.vibe}</span><span class="tk" data-k="${i}"></span></button>`).join("")}</div>
+  <div class="row"><button class="btn" id="go">Next: add my team</button></div><p class="msg bad" id="m"></p>`;
+  drawTaken=()=>app.querySelectorAll(".tk").forEach(s=>{const c=live.claims[+s.dataset.k];s.textContent=c?"Taken by "+(c.names&&c.names[0]?c.names[0]+"'s team":"another phone"):""});
+  const iv=setInterval(()=>{if(!document.body.contains(app.querySelector("#taken")))clearInterval(iv);else drawTaken()},1000);
   app.querySelectorAll(".team").forEach(b=>b.onclick=()=>{pick=+b.dataset.t;app.querySelectorAll(".team").forEach(x=>x.setAttribute("aria-pressed",x===b));paint(pick)});
   $("#go").onclick=()=>{if(pick==null){$("#m").textContent="Pick your team colour first.";return}
-   st={team:pick,nick:$("#nm").value.trim(),order:routes(ids,T)[pick],i:0,start:Date.now(),pen:0,hint:0};save();game(T,ids,fix)};
+   if(live.claims[pick]&&!$("#go").dataset.sure){$("#go").dataset.sure="1";$("#m").textContent="Another phone already joined as "+TM[pick].name+". Only one phone per team. Tap again if you're sure.";return}
+   st={team:pick,names:[],ready:false};save();game(G)};return}
+ const tm=TM[st.team],col=tm.bg==="#f5c000"?"#8a6a00":tm.bg;paint(st.team);$("#topTitle").textContent=tm.name+" team · "+tm.vibe;
+ /* step 2: names */
+ if(!st.ready){
+  const draw=()=>{
+   app.innerHTML=`<div class="eyebrow">Step 2 of 3 · ${tm.name} team</div>
+   <h1>Who's on your team?</h1>
+   ${guide(`<p>Type your own name first, then each teammate's name, in any language. Tap Add after each one.</p>`)}
+   <div class="row"><input id="nmIn" maxlength="30" placeholder="${st.names.length?"Teammate's name":"Your name (captain)"}" autocomplete="off"><button class="btn" id="add" style="flex:0 1 100px">Add</button></div>
+   <p class="msg bad" id="m"></p>
+   <div class="mates">${st.names.map((n,k)=>`<span style="background:${tm.bg};color:${tm.fg}">${k===0?"★ ":""}${esc(n)} <button data-x="${k}" aria-label="Remove ${esc(n)}" style="min-height:26px;padding:0 6px;background:transparent;color:inherit">✕</button></span>`).join("")}</div>
+   <p class="small">${st.names.length} ${st.names.length===1?"person":"people"} so far. ★ is the captain.</p>
+   <label for="nick" style="font-weight:600">Team nickname (optional)</label><input id="nick" maxlength="30" value="${esc(st.nick||"")}" placeholder="e.g. The Late Arrivals">
+   <div class="row"><button class="btn" id="done">That's everyone</button></div>
+   <div class="row"><button class="ghost" id="back">Change team colour</button></div>`;
+   const add=()=>{const v=$("#nmIn").value.trim();if(!v)return;if(st.names.some(x=>x.toLowerCase()===v.toLowerCase())){$("#m").textContent=v+" is already on the list.";return}if(st.names.length>=14){$("#m").textContent="That's a lot of people! 14 is the most.";return}st.names.push(v);st.nick=$("#nick").value.trim();save();draw();$("#nmIn").focus()};
+   $("#add").onclick=add;$("#nmIn").onkeydown=e=>{if(e.key==="Enter")add()};
+   app.querySelectorAll("[data-x]").forEach(b=>b.onclick=()=>{st.names.splice(+b.dataset.x,1);save();draw()});
+   $("#back").onclick=()=>{ls.set(key,null);game(G)};
+   $("#done").onclick=()=>{if(st.names.length<2){$("#m").textContent="Add at least 2 people: you and one teammate.";return}st.nick=$("#nick").value.trim();st.ready=true;st.order=routes(ids,T,P)[st.team];st.i=0;st.pen=0;st.hint=0;st.credit=[];st.pend=false;st.start=live.go||null;save();send();game(G)}};
+  draw();return}
+ const who=esc(st.nick||tm.name+" team"),names=st.names;
+ /* step 3: wait for GO */
+ if(!st.start){
+  app.innerHTML=`<div class="eyebrow">Step 3 of 3 · Get ready</div>
+  <h1>Waiting for the host to say GO…</h1>
+  <div class="mates">${names.map(n=>`<span style="background:${tm.bg};color:${tm.fg}">${esc(n)}</span>`).join("")}</div>
+  ${guide(`<ol><li>Keep your team together around this phone.</li><li>When the host taps GO, the first riddle appears here by itself.</li><li>Read each riddle out loud, find the <b style="color:${col}">${tm.name.toLowerCase()}</b> sticker, type its word, then tap who cracked it.</li></ol>`)}
+  <p class="small">No internet, or the riddle didn't appear after the host said GO? Tap the button below.</p>
+  <div class="row"><button class="ghost" id="manual">The host said GO: start now</button></div>
+  <p class="small">${room?"Connected to the host's live view.":"Not connected to a live view."} Only ${tm.name.toLowerCase()} stickers count. Hints cost time: a nudge adds ${PEN1} seconds, the answer adds ${PEN2} more.</p>`;
+  $("#manual").onclick=()=>{st.start=Date.now();save();send();game(G)};
+  if(live.go){st.start=live.go;save();send();game(G)}
   return}
- const tm=TM[st.team];paint(st.team);$("#topTitle").textContent=tm.name+" team · "+tm.vibe;
- const who=esc(st.nick||tm.name+" team");
+ /* finish */
  if(st.i>=st.order.length){
-  const sec=st.sec;app.innerHTML=`<div class="eyebrow">Pass complete · ${who}</div>
+  const sec=st.sec,c=champsOf(names,st.credit);
+  app.innerHTML=`<div class="eyebrow">Finished! · ${who}</div>
   <h1>All ${st.order.length} ${tm.name.toLowerCase()} stickers found!</h1><div class="clock">${fmt(sec)}</div>
   <p class="small">Including ${st.pen} s of hint and decoy time.</p>
-  <p style="margin-top:18px">Show this screen to the host now. Your check code:</p>
-  <div class="badge" style="color:${tm.bg==="#f5c000"?"#8a6a00":tm.bg}">${badgeFor(st.team,sec)}</div>
-  <div class="stamps">${st.order.map(()=>`<div class="stamp on">✓</div>`).join("")}</div>
-  <div class="row"><button class="ghost" id="again">Start a new pass</button></div>`;
-  $("#again").onclick=()=>{ls.set(key,null);game(T,ids,fix)};return}
+  ${guide(`<p>Your result has gone to the host's live view. Head back to the host now. Your team champion goes to the final.</p>`)}
+  <div class="champ" style="background:${tm.bg};color:${tm.fg}"><span>Team champion</span><b>${c.ch.length?c.ch.map(x=>esc(x.n)).join(" & "):"No one yet"}</b><span>${c.top} riddle${c.top===1?"":"s"} cracked${c.ch.length>1?" each. It's a tie! The host will run a quick tie-breaker.":""}</span></div>
+  <p class="small" style="margin-top:12px">Riddles cracked by everyone:</p>
+  <table class="cnt">${c.cnt.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${x.c}</td></tr>`).join("")}</table>
+  <p class="small" style="margin-top:12px">Backup check code for the host: <b>${badgeFor(st.team,sec)}</b></p>
+  <div class="row"><button class="ghost" id="again" style="font-size:14px">Reset this phone</button></div>`;
+  $("#again").onclick=()=>{const b=$("#again");if(b.dataset.sure){ls.set(key,null);game(G)}else{b.dataset.sure="1";b.textContent="Tap again to wipe this team's game"}};return}
+ /* who cracked it */
+ if(st.pend){
+  app.innerHTML=`<div class="eyebrow">${who} · riddle ${st.i+1} of ${st.order.length}</div>
+  <h1>Correct! Who cracked it?</h1>
+  ${guide(`<p>Agree as a team, then tap the person who solved this riddle. Whoever cracks the most is your team champion.</p>`)}
+  <div class="crew">${names.map((n,k)=>`<button class="ghost" data-c="${k}">${esc(n)}</button>`).join("")}</div>
+  <div class="row"><button class="ghost" data-c="-1">Whole team, nobody in particular</button></div>`;
+  app.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{st.credit.push(+b.dataset.c);st.pend=false;st.i++;st.hint=0;save();send();game(G)});return}
+ /* riddle */
  const sid=st.order[st.i],text=tm.r[sid-1],place=SP.find(s=>s[0]===sid)[1];
  app.innerHTML=`<div class="eyebrow">${who} · riddle ${st.i+1} of ${st.order.length}</div>
  <div class="clock" id="clk">0:00</div>
  <div class="stamps">${st.order.map((_,k)=>`<div class="stamp ${k<st.i?"on":k===st.i?"now":""}">${k<st.i?"✓":k+1}</div>`).join("")}</div>
  <p class="riddle">${esc(text)}</p>
- <label for="cd" style="font-weight:600">Word on the <span style="color:${tm.bg==="#f5c000"?"#8a6a00":tm.bg}">${tm.name.toLowerCase()}</span> sticker</label>
+ ${guide(`<p>Read the riddle out loud, work out the place, go there and find the <b style="color:${col}">${tm.name.toLowerCase()}</b> sticker. Type its word below.</p>`)}
+ <label for="cd" style="font-weight:600">Word on the <span style="color:${col}">${tm.name.toLowerCase()}</span> sticker</label>
  <input id="cd" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Type it exactly">
  <div class="row"><button class="btn" id="chk">Unlock next</button><button class="ghost" id="hb">${st.hint===0?"Nudge (+"+PEN1+" s)":st.hint===1?"Show answer (+"+PEN2+" s)":"Answer shown"}</button></div>
  <div>${st.hint>=1?`<div class="hint">Nudge: ${esc(NUDGE[sid-1])}</div>`:""}${st.hint>=2?`<div class="hint">Answer: look near the <b>${esc(place.toLowerCase())}</b>.</div>`:""}</div>
  <p class="msg" id="m"></p>`;
- const draw=()=>{const s=Math.floor((Date.now()-st.start)/1000)+st.pen;const c=$("#clk");if(c)c.textContent=fmt(s)};draw();tick=setInterval(draw,1000);
- $("#hb").onclick=()=>{if(st.hint>=2)return;st.hint++;st.pen+=st.hint===1?PEN1:PEN2;save();game(T,ids,fix)};
+ const draw=()=>{const s=Math.max(0,Math.floor((Date.now()-st.start)/1000))+st.pen;const c=$("#clk");if(c)c.textContent=fmt(s)};draw();tick=setInterval(draw,1000);
+ $("#hb").onclick=()=>{if(st.hint>=2)return;st.hint++;st.pen+=st.hint===1?PEN1:PEN2;save();send();game(G)};
  const check=()=>{const v=norm($("#cd").value),m=$("#m"),want=word(st.team,sid);
   if(!v){m.className="msg bad";m.textContent="Type the word printed on your sticker.";return}
-  if(v===want||(want.length>=5&&near(v,want))){st.i++;st.hint=0;if(st.i>=st.order.length)st.sec=Math.floor((Date.now()-st.start)/1000)+st.pen;save();game(T,ids,fix);return}
-  if(DECOYS.includes(v)){st.pen+=DPEN;save();m.className="msg bad";m.textContent="Ha! That was a decoy sticker. +"+DPEN+" seconds.";draw();return}
-  const other=TM.findIndex((t,i)=>i!==st.team&&t.words.includes(v));
+  if(v===want||(want.length>=5&&near(v,want))){if(st.i===st.order.length-1)st.sec=Math.max(0,Math.floor((Date.now()-st.start)/1000))+st.pen;st.pend=true;save();game(G);return}
+  if(DECOYS.includes(v)){st.pen+=DPEN;save();send();m.className="msg bad";m.textContent="Ha! That was a decoy sticker. +"+DPEN+" seconds.";draw();return}
+  const other=TM.findIndex((x,i)=>i!==st.team&&x.words.includes(v));
   if(other>=0){m.className="msg bad";m.textContent="That's a "+TM[other].name.toLowerCase()+" sticker. You need a "+tm.name.toLowerCase()+" one.";return}
   m.className="msg bad";m.textContent="That's not the right word. Wrong spot, or a typo?"};
  $("#chk").onclick=check;$("#cd").onkeydown=e=>{if(e.key==="Enter")check()};
 }
 
 /* ---------- host desk ---------- */
-let hs=Object.assign({T:5,ids:SP.map(s=>s[0]),names:[],size:6,roster:null},ls.get("skyhunt:host")||{}),finishers=[],db=null,hostReady=false;
-function showHost(){clearInterval(tick);paint(null);$("#guest").style.display="none";$("#host").style.display="block";if(!hostReady){hostReady=true;initHost()}renderHost();renderBoard()}
-const saveH=()=>ls.set("skyhunt:host",hs);
-function renderGuests(){
- $("#guests").innerHTML=hs.names.length?hs.names.map((n,i)=>`<span>${esc(n)}<button data-g="${i}" aria-label="Remove ${esc(n)}">✕</button></span>`).join(""):`<span class="small" style="border:0;padding:0">No guests checked in yet.</span>`;
- $("#guests").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{hs.names.splice(+b.dataset.g,1);saveH();renderGuests()});
- const n=hs.names.length,T=Math.min(TM.length,Math.max(2,Math.ceil(n/hs.size)));
- $("#mkNote").textContent=n?n+" guests checked in → "+T+" teams of about "+Math.ceil(n/T)+(Math.ceil(n/hs.size)>TM.length?" (6 teams is the most, so teams will be bigger).":"."):"";
- $("#tSize").innerHTML=[3,4,5,6,7,8].map(s=>`<option value="${s}" ${s===hs.size?"selected":""}>${s}</option>`).join("");
- renderRoster()}
+let hs=Object.assign({T:3,per:8,ids:SP.map(s=>s[0]),room:ROOM0,medal:{},tbWin:{}},ls.get("skyhunt:host3")||{});
+const saveH=()=>ls.set("skyhunt:host3",hs);
+let teams={},goAt=null,hsub=null,hostReady=false;
 const base=()=>location.href.split("#")[0];
-const teamHash=i=>"#t"+hs.T+"-"+hs.ids.join("-")+"-team"+i;
-function qrSvg(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return""}}
-function renderRoster(){const r=hs.roster;$("#rosterBtns").style.display=r?"flex":"none";$("#capHelp").style.display=r?"block":"none";
- hs.cap=hs.cap||[];
- $("#roster").innerHTML=r?r.map((m,i)=>{const c=Math.min(hs.cap[i]||0,m.length-1),url=base()+teamHash(i);return`<div style="background:${TM[i].bg};color:${TM[i].fg}"><b>${TM[i].name} · ${TM[i].vibe}</b><ul>${m.map((x,k)=>`<li><button class="cap" data-t="${i}" data-k="${k}" style="color:inherit">${k===c?"★ ":""}${esc(x)}${k===c?" (captain)":""}</button></li>`).join("")}</ul>
- <details><summary>Captain's QR code</summary><div class="qr">${qrSvg(url)}</div><div class="cl">${esc(url)}</div></details></div>`}).join(""):"";
- $("#roster").querySelectorAll(".cap").forEach(b=>b.onclick=()=>{hs.cap[+b.dataset.t]=+b.dataset.k;saveH();renderRoster()})}
-function makeTeams(){const n=hs.names.length;if(n<2){$("#gMsg").className="msg bad";$("#gMsg").textContent="Check in at least 2 guests first.";return}
- const T=Math.min(TM.length,Math.max(2,Math.ceil(n/hs.size))),a=hs.names.slice();
- for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
- hs.cap=[];hs.roster=Array.from({length:T},()=>[]);a.forEach((x,i)=>hs.roster[i%T].push(x));hs.T=T;saveH();renderHost()}
-function renderHost(){renderGuests();
+const jUrl=()=>base()+joinHash(hs.T,hs.per,hs.ids,hs.room);
+function qrSvg(url){try{const q=qrcode(0,"M");q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:3,scalable:true})}catch(e){return"<p class='small'>Could not draw the QR. Use Copy join link.</p>"}}
+function showHost(){clearInterval(tick);paint(null);$("#guest").style.display="none";$("#host").style.display="block";if(!hostReady){hostReady=true;initHost()}renderHost()}
+function connect(){hsub&&hsub.close();teams={};goAt=null;
+ hsub=sub(hs.room,(m,tm)=>{if(m.k==="reset"){teams={};goAt=null;renderLive();return}if(m.k==="st"){const prev=teams[m.t];if(!prev||prev.id===m.id||!prev.done||m.done)teams[m.t]=Object.assign({},m,{seen:Date.now()})}if(m.k==="go")goAt=m.at||tm*1000;renderLive()},
+  ok=>{$("#conn").textContent=ok?"● Live":"○ Reconnecting…"})}
+function renderHost(){
  $("#tCount").innerHTML=[2,3,4,5,6].map(n=>`<option value="${n}" ${n===hs.T?"selected":""}>${n} teams</option>`).join("");
+ $("#tPer").innerHTML=[5,6,7,8,9,10].map(n=>`<option value="${n}" ${n===hs.per?"selected":""}>${n} riddles</option>`).join("");
  $("#picks").innerHTML=SP.map(s=>`<label class="pick"><input type="checkbox" data-id="${s[0]}" ${hs.ids.includes(s[0])?"checked":""}>${s[0]}. ${esc(s[1])}</label>`).join("");
- $("#picks").querySelectorAll("input").forEach(c=>c.onchange=()=>{const id=+c.dataset.id;hs.ids=c.checked?[...hs.ids,id].sort((a,b)=>a-b):hs.ids.filter(x=>x!==id);ls.set("skyhunt:host",hs);renderLink()});
+ $("#picks").querySelectorAll("input").forEach(c=>c.onchange=()=>{const id=+c.dataset.id;hs.ids=c.checked?[...hs.ids,id].sort((a,b)=>a-b):hs.ids.filter(x=>x!==id);saveH();renderHost()});
  $("#fTeam").innerHTML=TM.slice(0,hs.T).map((t,i)=>`<option value="${i}">${t.name} team</option>`).join("");
- renderLink()}
-function renderLink(){const ok=hs.ids.length>=3,h="#t"+hs.T+"-"+hs.ids.join("-");
- $("#hashOut").textContent=ok?h:"Pick at least 3 spots";
- $("#pickCount").textContent=hs.ids.length+" spots · "+hs.T+" teams · "+hs.T*Math.min(PER,hs.ids.length)+" stickers + "+DECOYS.length+" decoys.";
- $("#tryIt").onclick=()=>{if(ok)location.hash=h.slice(1)};
- const R=routes(hs.ids,hs.T);
- $("#words").innerHTML=`<table><thead><tr><th>Spot</th>${TM.slice(0,hs.T).map(t=>`<th><span class="chip" style="background:${t.bg}"></span>${t.name}</th>`).join("")}</tr></thead><tbody>${hs.ids.map(id=>`<tr><td>${id}. ${esc(SP.find(s=>s[0]===id)[1])}</td>${R.map((r,t)=>{const k=r.indexOf(id);return`<td>${k<0?"":"<b>"+word(t,id)+"</b> <span class='small'>#"+(k+1)+"</span>"}</td>`}).join("")}</tr>`).join("")}</tbody></table><p class="small">#1, #2… is the order each team finds them in. Decoys (hide anywhere): ${DECOYS.join(", ")}.</p>`}
+ $("#pickCount").textContent=hs.ids.length+" spots · "+hs.T+" teams · "+hs.T*Math.min(hs.per,hs.ids.length)+" team stickers + "+DECOYS.length+" decoys + 3 final stickers.";
+ const R=routes(hs.ids,hs.T,hs.per);
+ $("#words").innerHTML=`<table><thead><tr><th>Spot</th>${TM.slice(0,hs.T).map(t=>`<th><span class="chip" style="background:${t.bg}"></span>${t.name}</th>`).join("")}</tr></thead><tbody>${hs.ids.map(id=>`<tr><td>${id}. ${esc(SP.find(s=>s[0]===id)[1])}</td>${R.map((r,t)=>{const k=r.indexOf(id);return`<td>${k<0?"":"<b>"+word(t,id)+"</b> <span class='small'>stop "+(k+1)+"</span>"}</td>`}).join("")}</tr>`).join("")}</tbody></table><p class="small">Decoys (hide anywhere): ${DECOYS.join(", ")}.</p>`;
+ const u=jUrl();$("#joinQr").innerHTML=qrSvg(u);$("#overQr").innerHTML=qrSvg(u);$("#printQrImg").innerHTML=qrSvg(u);
+ renderLive()}
+function liveSec(m){if(m.done&&m.sec!=null)return m.sec;if(!m.start)return null;return Math.max(0,Math.floor((Date.now()-m.start)/1000))+(m.pen||0)}
+function renderLive(onlyCards){
+ const list=TM.slice(0,hs.T).map((t,i)=>({t,i,m:teams[i]}));
+ $("#live").innerHTML=list.map(({t,i,m})=>{if(!m)return`<div style="border:2px dashed var(--line)"><h3 style="color:${t.bg==="#f5c000"?"#8a6a00":t.bg}">${t.name} · ${t.vibe}</h3><p class="small" style="margin:0">Waiting for this team's captain to join…</p></div>`;
+  const c=champsOf(m.names||[],m.credit),s=liveSec(m),pct=Math.round(100*(m.i||0)/(m.P||hs.per));
+  const status=m.done?`Finished in ${fmt(s)}`:m.start?`Riddle ${Math.min((m.i||0)+1,m.P)} of ${m.P} · ${fmt(s)}`:`Joined · waiting for GO`;
+  return`<div style="background:${t.bg};color:${t.fg}"><h3>${t.name}${m.nick?" · "+esc(m.nick):""}</h3><div class="meta">${status}${m.pen?` · ${m.pen}s penalties`:""}</div>
+  <div class="bar"><i style="width:${pct}%"></i></div><div class="meta">${m.i||0} of ${m.P} stickers · ${(m.names||[]).length} players</div>
+  <table>${c.cnt.map(x=>`<tr><td>${esc(x.n)}</td><td class="n">${x.c}</td></tr>`).join("")}</table>
+  <div class="ch">${c.ch.length?`Champion: ${c.ch.map(x=>esc(x.n)).join(" & ")}${c.ch.length>1?" (tie)":""}`:"No champion yet"}</div></div>`}).join("");
+ $("#liveNote").textContent=goAt?"Started at "+new Date(goAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+". Updates live.":"Teams appear here as soon as their captain joins. Progress, riddles cracked and the team champion update live.";
+ $("#goMsg").textContent=goAt?"GO was sent at "+new Date(goAt).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit",second:"2-digit"})+".":"";
+ if(!onlyCards)renderChamps()}
+function renderChamps(){const rows=[];
+ TM.slice(0,hs.T).forEach((t,i)=>{const m=teams[i];if(!m)return;const c=champsOf(m.names||[],m.credit);if(!c.ch.length)return;
+  const tied=c.ch.length>1,win=tied?hs.tbWin[i]:c.ch[0].n;
+  rows.push(`<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px"><span class="dot" style="background:${t.bg}"></span><b>${t.name}:</b> ${tied?`tie between ${c.ch.map(x=>esc(x.n)).join(" & ")} → <select data-tb="${i}" style="flex:1 1 160px;min-height:40px"><option value="">Tie-breaker winner…</option>${c.ch.map(x=>`<option ${win===x.n?"selected":""}>${esc(x.n)}</option>`).join("")}</select>`:esc(win)}${m.done?"":" <span class='small'>(still playing)</span>"}</div>`)});
+ $("#champs").innerHTML=rows.join("")||`<p class="small">Champions show here as teams play.</p>`;
+ $("#champs").querySelectorAll("[data-tb]").forEach(s=>s.onchange=()=>{hs.tbWin[s.dataset.tb]=s.value;saveH();renderChamps()});
+ const fin=[];TM.slice(0,hs.T).forEach((t,i)=>{const m=teams[i];if(!m||!m.done)return;const c=champsOf(m.names||[],m.credit);const w=c.ch.length===1?c.ch[0].n:hs.tbWin[i];if(w)fin.push({n:w,t:i})});
+ const opt=k=>`<select data-m="${k}"><option value="">Who found ${k}?</option>${fin.map(f=>`<option ${hs.medal[k]===f.n?"selected":""}>${esc(f.n)}</option>`).join("")}</select>`;
+ $("#gold").innerHTML=fin.length?`<p style="margin:14px 0 6px;font-weight:600">${fin.length} of ${hs.T} champions ready for the final. After the race:</p><div class="row">${opt("gold")}${opt("silver")}${opt("bronze")}</div>
+ <div class="pod">${[["gold","1st","#d4a017"],["silver","2nd","#8e979f"],["bronze","3rd","#b06a32"]].map(([k,p,c])=>hs.medal[k]?`<div style="background:${c}"><b>${p}</b>${esc(hs.medal[k])}</div>`:"").join("")}</div>`:"";
+ $("#gold").querySelectorAll("[data-m]").forEach(s=>s.onchange=()=>{hs.medal[s.dataset.m]=s.value;saveH();renderChamps()})}
+const TB=[["What has keys but can't open a single lock?","A piano (a keyboard also counts)"],["What gets wetter the more it dries?","A towel"],["What has hands and a face but can't clap or smile?","A clock"],["The more you take, the more you leave behind. What are they?","Footsteps"],["What can travel around the world while staying in one corner?","A stamp"],["What has a neck but no head, and wears a cap?","A bottle"]];
+let tbi=-1;
 function parseTime(t){const m=t.trim().match(/^(\d+)[:.](\d{1,2})$/);return m?(+m[1])*60+(+m[2]):(/^\d+$/.test(t.trim())?+t.trim():NaN)}
-function renderGold(){const ok=finishers.filter(f=>f.ok).sort((a,b)=>a.sec-b.sec)[0];
- if(!ok){$("#gold").innerHTML=`<p class="small">The winning team will show here after you check the first finisher.</p>`;return}
- const t=TM[ok.team],mem=hs.roster&&hs.roster[ok.team];
- $("#gold").innerHTML=`<div style="background:${t.bg};color:${t.fg};border-radius:14px;padding:14px 16px;margin-top:10px"><b style="font-family:'Archivo Black',sans-serif;font-weight:400;font-size:22px">${t.name} team wins · ${fmt(ok.sec)}</b>${mem?`<ul style="margin:8px 0 0;padding-left:18px">${mem.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>`}
-function renderBoard(){renderGold();const list=finishers.slice().sort((a,b)=>(b.ok-a.ok)||(a.sec-b.sec));let place=0;
- $("#board").innerHTML=list.length?list.map(f=>{const p=f.ok?++place:"",t=TM[f.team]||TM[0];return`<tr><td>${p&&p<=3?"<b>"+p+(p===1?"st":p===2?"nd":"rd")+"</b>":p}</td><td><span class="chip" style="background:${t.bg}"></span>${esc(t.name)}</td><td class="n">${fmt(f.sec)}</td><td><span class="tag ${f.ok?"t-ok":"t-no"}">${f.ok?"Checked":"Code wrong"}</span></td><td><button class="ghost" data-del="${esc(f.id)}" style="min-height:36px;padding:0 10px">Remove</button></td></tr>`}).join(""):`<tr><td colspan="5" class="small">No teams finished yet.</td></tr>`;
- $("#board").querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>delF(b.dataset.del))}
-async function initHost(){
- const addG=()=>{const v=$("#gName").value.trim(),m=$("#gMsg");if(!v)return;if(hs.names.some(x=>x.toLowerCase()===v.toLowerCase())){m.className="msg bad";m.textContent=v+" is already checked in.";return}
-  hs.names.push(v);saveH();$("#gName").value="";m.className="msg good";m.textContent="Welcome, "+v+"! Pass the phone to the next guest.";renderGuests();$("#gName").focus()};
- $("#addG").onclick=addG;$("#gName").onkeydown=e=>{if(e.key==="Enter")addG()};
- $("#tSize").onchange=()=>{hs.size=+$("#tSize").value;saveH();renderGuests()};
- $("#mk").onclick=makeTeams;$("#shuf").onclick=makeTeams;
- $("#clearG").onclick=()=>{const b=$("#clearG");if(b.dataset.sure){hs.names=[];hs.roster=null;saveH();renderHost();b.dataset.sure="";b.textContent="Clear all names"}else{b.dataset.sure="1";b.textContent="Tap again to clear"}};
- $("#tCount").onchange=()=>{hs.T=+$("#tCount").value;if(hs.roster&&hs.roster.length!==hs.T)hs.roster=null;saveH();renderHost()};
+function initHost(){
+ $("#tCount").onchange=()=>{hs.T=+$("#tCount").value;saveH();renderHost()};
+ $("#tPer").onchange=()=>{hs.per=+$("#tPer").value;saveH();renderHost()};
  $("#showW").onclick=()=>{const w=$("#words");w.classList.toggle("show");$("#showW").textContent=w.classList.contains("show")?"Hide the hiding map":"Show the hiding map"};
- $("#copyHash").onclick=async()=>{try{await navigator.clipboard.writeText($("#hashOut").textContent);$("#copyMsg").textContent="Copied."}catch(e){$("#copyMsg").textContent="Copy didn't work here, so select the text above instead."}};
- $("#addF").onclick=addF;
- finishers=ls.get("skyhunt:finishers")||[];renderBoard();$("#store").textContent="Saved on this device.";
- try{const c=window.claude&&await window.claude.use("db");if(c){db=c;db.collection("finishers").onSnapshot(s=>{finishers=s.docs.map(d=>({id:d.id,...d.data()}));renderBoard();$("#store").textContent="Saved to the page."},()=>{db=null})}}catch(e){}}
-async function addF(){const team=+$("#fTeam").value,sec=parseTime($("#fTime").value),code=norm($("#fCode").value),m=$("#fMsg");
- if(isNaN(sec)||code.length!==4){m.className="msg bad";m.textContent="Fill in a time like 12:40 and the 4-letter code.";return}
- const ok=badgeFor(team,sec)===code,f={id:"f"+Date.now(),team,sec,ok,at:Date.now()};
- m.className="msg "+(ok?"good":"bad");m.textContent=ok?TM[team].name+" team checked: "+fmt(sec)+".":"That code doesn't match that team and time. Check the colour and time on their screen.";
- if(db){try{await db.collection("finishers").doc(f.id).set(f);return}catch(e){}}
- finishers.push(f);ls.set("skyhunt:finishers",finishers);renderBoard();if(ok){$("#fTime").value="";$("#fCode").value=""}}
-async function delF(id){if(db){try{await db.collection("finishers").doc(id).delete();return}catch(e){}}finishers=finishers.filter(f=>f.id!==id);ls.set("skyhunt:finishers",finishers);renderBoard()}
+ $("#newRoom").onclick=async()=>{const b=$("#newRoom");if(!b.dataset.sure){b.dataset.sure="1";b.textContent="Tap again to clear all teams and GO";return}
+  b.dataset.sure="";b.textContent="Clear test runs";hs.medal={};hs.tbWin={};saveH();const ok=await pub(hs.room,{k:"reset",at:Date.now()});$("#roomMsg").textContent=ok?"Cleared. The live view is empty and the same QR still works. Test phones should tap \"Reset this phone\" or reopen the QR.":"Couldn't reach the live service. Try again when you're online."};
+ $("#copyJoin").onclick=async()=>{try{await navigator.clipboard.writeText(jUrl());$("#joinMsg").textContent="Join link copied."}catch(e){$("#joinMsg").textContent="Copy didn't work here. Use the QR code instead."}};
+ $("#bigQr").onclick=()=>{$("#over").hidden=false};$("#closeOver").onclick=()=>{$("#over").hidden=true};
+ $("#tryIt").onclick=()=>{window.open(jUrl(),"_blank")||(location.hash=joinHash(hs.T,hs.per,hs.ids,hs.room).slice(1))};
+ $("#goBtn").onclick=async()=>{const b=$("#goBtn");if(goAt&&!b.dataset.sure){b.dataset.sure="1";b.textContent="GO was already sent. Tap again to restart all clocks";return}
+  b.dataset.sure="";b.textContent="GO! Start every team's clock";const at=Date.now();const ok=await pub(hs.room,{k:"go",at});$("#goMsg").textContent=ok?"GO sent! Every captain's first riddle is appearing now.":"Couldn't reach the live service. Shout GO and ask captains to tap \"The host said GO: start now\"."};
+ $("#tbBtn").onclick=()=>{tbi=(tbi+1)%TB.length;$("#tb").innerHTML=`<div class="tbq"><b>Tie-breaker ${tbi+1}:</b> ${esc(TB[tbi][0])}<details style="margin-top:6px"><summary>Show answer</summary>${esc(TB[tbi][1])}</details><p class="small" style="margin:6px 0 0">Read it out to the tied players. The first correct answer wins. Tap again for a new riddle.</p></div>`};
+ $("#addF").onclick=()=>{const team=+$("#fTeam").value,sec=parseTime($("#fTime").value),code=norm($("#fCode").value),m=$("#fMsg");
+  if(isNaN(sec)||code.length!==4){m.className="msg bad";m.textContent="Fill in a time like 12:40 and the 4-letter code.";return}
+  const ok=badgeFor(team,sec)===code;m.className="msg "+(ok?"good":"bad");m.textContent=ok?TM[team].name+" team's time "+fmt(sec)+" is real.":"That code doesn't match. Check the colour and time on their screen."};
+ setInterval(()=>{if($("#host").style.display!=="none")renderLiveClocks()},1000);
+ connect()}
+function renderLiveClocks(){if(Object.values(teams).some(m=>m.start&&!m.done))renderLive(true)}
 
 window.addEventListener("hashchange",route);route();
 }
+
 </script>
 </body>
 </html>
